@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import PasswordInput from './PasswordInput';
 import { authErrorMessage } from '../../lib/authErrors';
+import { PASSWORD_HINT, PASSWORD_MIN_LENGTH, validatePassword } from '../../lib/passwordPolicy';
 
 const Register = () => {
     const [name, setName] = useState('');
@@ -24,8 +25,9 @@ const Register = () => {
             return;
         }
 
-        if (password.length < 6) {
-            setError('Le mot de passe doit contenir au moins 6 caractères');
+        const passwordError = validatePassword(password);
+        if (passwordError) {
+            setError(passwordError);
             return;
         }
 
@@ -107,11 +109,15 @@ const Register = () => {
                                 name="password"
                                 autoComplete="new-password"
                                 required
+                                minLength={PASSWORD_MIN_LENGTH}
+                                aria-describedby="password-hint"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 className="appearance-none relative block w-full px-3 py-2 border border-gray-300 rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                placeholder="Au moins 6 caractères"
                             />
+                            <p id="password-hint" className="mt-1 text-sm text-gray-600">
+                                {PASSWORD_HINT}
+                            </p>
                         </div>
 
                         <div>
