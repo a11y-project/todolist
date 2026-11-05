@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { supabase, setRememberMe } from '../lib/supabase';
 
 const AuthContext = createContext(null);
@@ -14,6 +15,7 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
 
     useEffect(() => {
         supabase.auth.getSession().then(({ data: { session } }) => {
@@ -21,12 +23,17 @@ export const AuthProvider = ({ children }) => {
             setLoading(false);
         });
 
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
             setUser(session?.user ?? null);
+            // Arrivée depuis le lien « mot de passe oublié » : on amène l'utilisateur
+            // sur le formulaire de nouveau mot de passe.
+            if (event === 'PASSWORD_RECOVERY') {
+                navigate('/reset-password', { replace: true });
+            }
         });
 
         return () => subscription.unsubscribe();
-    }, []);
+    }, [navigate]);
 
     const login = async (email, password, rememberMe = true) => {
         setRememberMe(rememberMe);
@@ -49,11 +56,27 @@ export const AuthProvider = ({ children }) => {
         await supabase.auth.signOut();
     };
 
+    // On redirige vers la racine de l'app (sans `#`) : Supabase y ajoute `?code=…`.
+    // Cette URL doit figurer dans Authentication > URL Configuration > Redirect URLs.
+    const requestPasswordReset = async (email) => {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`
+        });
+        if (error) throw error;
+    };
+
+    const updatePassword = async (newPassword) => {
+        const { error } = await supabase.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+    };
+
     const value = {
         user,
         login,
         register,
         logout,
+        requestPasswordReset,
+        updatePassword,
         loading,
         isAuthenticated: !!user
     };

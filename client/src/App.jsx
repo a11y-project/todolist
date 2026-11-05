@@ -5,6 +5,8 @@ import Footer from './components/Layout/Footer';
 import ProtectedRoute from './components/Layout/ProtectedRoute';
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
+import ForgotPassword from './components/Auth/ForgotPassword';
+import ResetPassword from './components/Auth/ResetPassword';
 import TaskList from './components/Tasks/TaskList';
 function App() {
     const { isAuthenticated, loading } = useAuth();
@@ -42,6 +44,15 @@ function App() {
                             isAuthenticated ? <Navigate to="/" replace /> : <Register />
                         }
                     />
+                    <Route
+                        path="/forgot-password"
+                        element={
+                            isAuthenticated ? <Navigate to="/" replace /> : <ForgotPassword />
+                        }
+                    />
+                    {/* Pas de redirection si connecté : l'utilisateur arrive ici déjà
+                        authentifié par le lien de réinitialisation. */}
+                    <Route path="/reset-password" element={<ResetPassword />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </main>

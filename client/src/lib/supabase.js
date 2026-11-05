@@ -35,5 +35,7 @@ const authStorage = {
 };
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-    auth: { storage: authStorage }
+    // PKCE : les liens e-mail (réinitialisation, confirmation) arrivent en `?code=…`
+    // avant le `#`, ce qui évite le conflit avec le HashRouter.
+    auth: { storage: authStorage, flowType: 'pkce' }
 });
