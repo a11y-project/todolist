@@ -5,6 +5,7 @@ import Footer from './components/Layout/Footer';
 import ProtectedRoute from './components/Layout/ProtectedRoute';
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
+import Account from './components/Auth/Account';
 import ForgotPassword from './components/Auth/ForgotPassword';
 import ResetPassword from './components/Auth/ResetPassword';
 import TaskList from './components/Tasks/TaskList';
@@ -29,6 +30,14 @@ function App() {
                         element={
                             <ProtectedRoute>
                                 <TaskList />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/account"
+                        element={
+                            <ProtectedRoute>
+                                <Account />
                             </ProtectedRoute>
                         }
                     />

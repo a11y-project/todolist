@@ -70,6 +70,24 @@ export const AuthProvider = ({ children }) => {
         if (error) throw error;
     };
 
+    // Depuis « Mon compte » : on revérifie l'ancien mot de passe avant de le changer,
+    // pour qu'une session laissée ouverte ne suffise pas à prendre le compte.
+    const changePassword = async (currentPassword, newPassword) => {
+        const { error: verifyError } = await supabase.auth.signInWithPassword({
+            email: user.email,
+            password: currentPassword
+        });
+        if (verifyError) throw verifyError;
+        await updatePassword(newPassword);
+    };
+
+    // Nécessite la fonction SQL `delete_my_account` (voir supabase/delete_account.sql).
+    const deleteAccount = async () => {
+        const { error } = await supabase.rpc('delete_my_account');
+        if (error) throw error;
+        await supabase.auth.signOut({ scope: 'local' });
+    };
+
     const value = {
         user,
         login,
@@ -77,6 +95,8 @@ export const AuthProvider = ({ children }) => {
         logout,
         requestPasswordReset,
         updatePassword,
+        changePassword,
+        deleteAccount,
         loading,
         isAuthenticated: !!user
     };

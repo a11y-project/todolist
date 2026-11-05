@@ -18,8 +18,14 @@ const Navbar = () => {
                         {isAuthenticated ? (
                             <>
                                 <span className="text-indigo-200">
-                                    Bonjour, {user?.name}
+                                    Bonjour, {user?.user_metadata?.name}
                                 </span>
+                                <Link
+                                    to="/account"
+                                    className="text-white hover:text-indigo-200 px-3 py-2 text-sm font-medium"
+                                >
+                                    Mon compte
+                                </Link>
                                 <button
                                     onClick={logout}
                                     className="bg-indigo-500 hover:bg-indigo-400 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"

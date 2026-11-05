@@ -13,6 +13,7 @@ const Register = () => {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [pendingConfirmation, setPendingConfirmation] = useState(false);
 
     const { register } = useAuth();
     const navigate = useNavigate();
@@ -35,14 +36,36 @@ const Register = () => {
         setLoading(true);
 
         try {
-            await register(name, email, password);
-            navigate('/');
+            const { session } = await register(name, email, password);
+            if (session) {
+                navigate('/');
+            } else {
+                // Confirmation d'e-mail activée : pas de session avant le clic sur le lien.
+                setPendingConfirmation(true);
+            }
         } catch (err) {
             setError(authErrorMessage(err, 'Échec de l\'inscription'));
         } finally {
             setLoading(false);
         }
     };
+
+    if (pendingConfirmation) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-md w-full space-y-4 text-center">
+                    <h2 className="text-3xl font-extrabold text-gray-900">Vérifiez votre boîte mail</h2>
+                    <p className="text-sm text-gray-700" role="status">
+                        Si cette adresse peut être utilisée, un e-mail de confirmation vient d'être envoyé.
+                        Cliquez sur le lien qu'il contient pour activer votre compte, puis{' '}
+                        <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
+                            connectez-vous
+                        </Link>.
+                    </p>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
