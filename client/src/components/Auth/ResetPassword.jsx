@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import PasswordInput from './PasswordInput';
+import PasswordStrength from './PasswordStrength';
 import { authErrorMessage } from '../../lib/authErrors';
 import { PASSWORD_HINT, PASSWORD_MIN_LENGTH, validatePassword } from '../../lib/passwordPolicy';
 
@@ -94,6 +95,7 @@ const ResetPassword = () => {
                             <p id="password-hint" className="mt-1 text-sm text-gray-600">
                                 {PASSWORD_HINT}
                             </p>
+                            <PasswordStrength password={password} />
                         </div>
 
                         <div>
