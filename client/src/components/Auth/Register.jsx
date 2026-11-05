@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import PasswordInput from './PasswordInput';
+import { authErrorMessage } from '../../lib/authErrors';
 
 const Register = () => {
     const [name, setName] = useState('');
@@ -34,7 +35,7 @@ const Register = () => {
             await register(name, email, password);
             navigate('/');
         } catch (err) {
-            setError(err.response?.data?.message || 'Échec de l\'inscription');
+            setError(authErrorMessage(err, 'Échec de l\'inscription'));
         } finally {
             setLoading(false);
         }

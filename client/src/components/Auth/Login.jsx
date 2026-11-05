@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import PasswordInput from './PasswordInput';
+import { authErrorMessage } from '../../lib/authErrors';
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -22,7 +23,7 @@ const Login = () => {
             await login(email, password, rememberMe);
             navigate('/');
         } catch (err) {
-            setError(err.message || 'Échec de la connexion');
+            setError(authErrorMessage(err, 'Échec de la connexion'));
         } finally {
             setLoading(false);
         }
