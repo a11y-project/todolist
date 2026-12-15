@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>Expérience A – Cartes classiques</title>
+  <link rel="stylesheet" href="../app.css" />
+</head>
+<body data-exp="a">
+  <div class="app">
+    <header class="top" id="app-header">
+      <a class="back" id="back-home" href="../" aria-label="Retour au choix des expériences"><span aria-hidden="true">←</span></a>
+      <button class="back" id="back-detail" type="button" aria-label="Retour à la liste" hidden><span aria-hidden="true">←</span></button>
+      <p style="margin:0;flex:1;font-weight:700;font-size:1.15rem" id="app-title">Expérience A – Cartes classiques</p>
+    </header>
+    <main>
+      <section id="list" aria-labelledby="list-title">
+        <h1 class="section" id="list-title">Nos produits</h1>
+        <ul class="cards" id="cards"></ul>
+      </section>
+      <section id="detail" class="detail" aria-live="off" hidden></section>
+    </main>
+    <footer class="bar" id="summary"></footer>
+    <div id="toast" aria-hidden="true"></div>
+    <div id="live" class="sr" role="status" aria-live="polite"></div>
+  </div>
+  <script src="../products.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>
